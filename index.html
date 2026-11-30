@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -156,7 +157,7 @@
         </div>
       </div>
 
-      <!-- Illustrated Sensei Card -->
+      <!-- Sensei Portrait Card -->
       <div class="lg:col-span-5">
         <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e5dfce] relative overflow-hidden group">
           <div class="flex items-center justify-between text-xs text-[#7e8579] font-mono pb-3 border-b border-[#f0ebd9]">
@@ -167,25 +168,13 @@
           </div>
 
           <div class="mt-4 relative rounded-xl overflow-hidden bg-[#e8f1eb] aspect-[4/3] flex flex-col items-center justify-center text-center p-6 border border-[#d6e5da]">
-            <!-- Stylized Anime Character Avatar SVG -->
+            <!-- Profile Photo with Soot Sprite Companion -->
             <div class="relative mb-3 animate-bobble">
-              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="60" cy="60" r="54" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                <!-- Hair -->
-                <path d="M30 52C30 35 44 22 60 22C76 22 90 35 90 52C85 45 75 42 60 42C45 42 35 45 30 52Z" fill="#3D2B1F"/>
-                <!-- Face -->
-                <circle cx="60" cy="60" r="30" fill="#FFEDD5"/>
-                <!-- Eyes & Smile -->
-                <circle cx="48" cy="62" r="3" fill="#3D2B1F"/>
-                <circle cx="72" cy="62" r="3" fill="#3D2B1F"/>
-                <path d="M54 70Q60 76 66 70" stroke="#3D2B1F" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="42" cy="65" r="4" fill="#FCA5A5" opacity="0.6"/>
-                <circle cx="78" cy="65" r="4" fill="#FCA5A5" opacity="0.6"/>
-                <!-- Educator Apron -->
-                <path d="M36 90C36 80 48 76 60 76C72 76 84 80 84 90V105H36V90Z" fill="#2D6A4F"/>
-              </svg>
+              <div class="w-28 h-28 rounded-full overflow-hidden border-[3px] border-amber-500/80 shadow-md bg-sky-100">
+                <img src="./profile-photo.jpg" alt="Voeuy Pisal" class="w-full h-full object-cover object-top">
+              </div>
               <!-- Soot Sprite Companion -->
-              <div class="absolute -right-3 -bottom-1 w-8 h-8 bg-zinc-900 rounded-full flex items-center justify-center shadow-lg border border-zinc-700">
+              <div class="absolute -right-2 -bottom-1 w-8 h-8 bg-zinc-900 rounded-full flex items-center justify-center shadow-lg border border-zinc-700">
                 <div class="flex gap-1">
                   <div class="w-2 h-2 rounded-full bg-white flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-black"></div></div>
                   <div class="w-2 h-2 rounded-full bg-white flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-black"></div></div>
@@ -310,19 +299,13 @@
         <!-- Ticket 1: Good Neighbors Cambodia -->
         <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e7e1d1] flex flex-col md:flex-row justify-between gap-6 relative overflow-hidden">
           <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
               <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded">
                 Feb 2025 – Sep 2025 · Battambang Lab
               </span>
-              <!-- Good Neighbors Emblem Badge -->
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 bg-emerald-100/70 border border-emerald-300/60 px-2.5 py-0.5 rounded-full">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                Good Neighbors Cambodia (NGO)
+              <!-- Good Neighbors Official Logo -->
+              <span class="inline-flex items-center gap-2 bg-white border border-emerald-200/80 px-2.5 py-1 rounded-full shadow-xs">
+                <img src="./good-neighbors-logo.webp" alt="Good Neighbors Cambodia" class="h-4 w-auto object-contain">
               </span>
             </div>
             
@@ -347,19 +330,13 @@
         <!-- Ticket 2: Telnet Co., Ltd. -->
         <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e7e1d1] flex flex-col md:flex-row justify-between gap-6 relative overflow-hidden">
           <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
               <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-sky-800 bg-sky-50 px-2.5 py-1 rounded">
                 6-Month Enterprise Deployment · Field Operations
               </span>
-              <!-- Telnet Corporate Emblem Badge -->
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-900 bg-sky-100/70 border border-sky-300/60 px-2.5 py-0.5 rounded-full">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                </svg>
-                Telnet Co., Ltd. (Network Systems)
+              <!-- Telnet Official Logo -->
+              <span class="inline-flex items-center gap-2 bg-white border border-sky-200/80 px-2.5 py-1 rounded-full shadow-xs">
+                <img src="./telnet-logo.png" alt="Telnet Co., Ltd." class="h-4 w-auto object-contain">
               </span>
             </div>
             
@@ -476,7 +453,7 @@
       </div>
     </section>
 
-    <!-- Practical Tools Shelf with AI Brand Emblems -->
+    <!-- Practical Tools Shelf with AI Brand Logos -->
     <section id="craft" class="space-y-6">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">🧰 Inventory & Toolchest</span>
@@ -485,7 +462,7 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- AI Systems & Prompting with Authentic Logos -->
+        <!-- AI Systems & Prompting with Local Logos -->
         <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3 sm:col-span-2 lg:col-span-1">
           <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
             <span>✨</span> AI Systems & Prompting
@@ -493,56 +470,37 @@
           <div class="grid grid-cols-2 gap-2 text-xs">
             <!-- Claude -->
             <div class="flex items-center gap-2 p-2 rounded-xl bg-[#faf5f0] border border-[#e8ded2]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="11" fill="#D97706"/>
-                <path d="M12 4L13.8 9.2L19 11L13.8 12.8L12 18L10.2 12.8L5 11L10.2 9.2L12 4Z" fill="white"/>
-              </svg>
-              <div>
-                <span class="font-semibold text-[#8a4413] block text-[11px]">Claude 3.7</span>
-                <span class="text-[9px] text-[#7c6a58]">Sonnet</span>
+              <img src="./claude-logo.png" alt="Claude" class="h-5 w-auto max-w-[46px] object-contain shrink-0">
+              <div class="min-w-0">
+                <span class="font-semibold text-[#8a4413] block text-[11px] truncate">Claude 3.7</span>
+                <span class="text-[9px] text-[#7c6a58] block">Sonnet</span>
               </div>
             </div>
 
             <!-- ChatGPT -->
             <div class="flex items-center gap-2 p-2 rounded-xl bg-[#f0f9f4] border border-[#d2ecd9]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="11" fill="#10A37F"/>
-                <path d="M12 6C9 6 7 8 7 10.5C7 11.8 7.5 12.8 8.4 13.5C8 14.2 7.7 15 7.7 16C7.7 17.7 9 19 10.8 19C11.5 19 12.2 18.7 12.8 18.2C13.4 18.7 14.1 19 14.8 19C16.6 19 17.9 17.7 17.9 16C17.9 15 17.6 14.2 17.2 13.5C18.1 12.8 18.6 11.8 18.6 10.5C18.6 8 16.6 6 13.6 6H12Z" fill="white"/>
-              </svg>
-              <div>
-                <span class="font-semibold text-[#0e7458] block text-[11px]">ChatGPT</span>
-                <span class="text-[9px] text-[#558273]">OpenAI</span>
+              <img src="./chatgpt-logo.png" alt="ChatGPT" class="w-5 h-5 object-contain shrink-0">
+              <div class="min-w-0">
+                <span class="font-semibold text-[#0e7458] block text-[11px] truncate">ChatGPT</span>
+                <span class="text-[9px] text-[#558273] block">OpenAI</span>
               </div>
             </div>
 
             <!-- Gemini -->
             <div class="flex items-center gap-2 p-2 rounded-xl bg-[#f0f4fc] border border-[#d3ddf8]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <defs>
-                  <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#4285F4"/>
-                    <stop offset="50%" stop-color="#9B72CB"/>
-                    <stop offset="100%" stop-color="#D96570"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="12" cy="12" r="11" fill="url(#gemGrad)"/>
-                <path d="M12 4C12 8.4 8.4 12 4 12C8.4 12 12 15.6 12 20C12 15.6 15.6 12 20 12C15.6 12 12 8.4 12 4Z" fill="white"/>
-              </svg>
-              <div>
-                <span class="font-semibold text-[#1e40af] block text-[11px]">Gemini</span>
-                <span class="text-[9px] text-[#5e709e]">Flash / Pro</span>
+              <img src="./gemini-logo.webp" alt="Gemini" class="h-5 w-auto max-w-[46px] object-contain shrink-0">
+              <div class="min-w-0">
+                <span class="font-semibold text-[#1e40af] block text-[11px] truncate">Gemini</span>
+                <span class="text-[9px] text-[#5e709e] block">Flash / Pro</span>
               </div>
             </div>
 
             <!-- Perplexity -->
             <div class="flex items-center gap-2 p-2 rounded-xl bg-[#f0fbf9] border border-[#cbeee7]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="11" fill="#0D9488"/>
-                <path d="M12 5V19M5 12H19M7 7L17 17M17 7L7 17" stroke="white" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <div>
-                <span class="font-semibold text-[#0f766e] block text-[11px]">Perplexity</span>
-                <span class="text-[9px] text-[#53827d]">Search / Reason</span>
+              <img src="./perplexity-logo.png" alt="Perplexity" class="w-5 h-5 object-contain shrink-0">
+              <div class="min-w-0">
+                <span class="font-semibold text-[#0f766e] block text-[11px] truncate">Perplexity</span>
+                <span class="text-[9px] text-[#53827d] block">Search</span>
               </div>
             </div>
           </div>
@@ -622,7 +580,7 @@
       </div>
     </section>
 
-    <!-- Postbox & Contact Section with Authentic Telegram QR -->
+    <!-- Postbox & Contact Section with Telegram QR -->
     <section id="contact" class="space-y-6">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">📮 Battambang Village Postbox</span>
@@ -678,49 +636,15 @@
           </form>
         </div>
 
-        <!-- Telegram Quick QR Card with Official Insignia -->
+        <!-- Telegram Quick QR Card -->
         <div class="lg:col-span-5 ghibli-card bg-white p-7 rounded-2xl border border-[#e8e2d2] text-center space-y-4">
           <div class="flex items-center justify-center gap-2 text-xs font-semibold text-ghibli-pine">
             <span>🍃</span> Telegram Quick Scan <span>🍃</span>
           </div>
           <p class="text-xs text-[#626e5e]">Connect directly on mobile with one camera glance</p>
 
-          <div class="p-4 bg-[#f8f6f0] rounded-xl border border-[#ded8c8] inline-block shadow-inner">
-            <!-- Telegram QR Code with central Telegram Paper Plane Logo -->
-            <svg width="150" height="150" viewBox="0 0 150 150" fill="none" class="mx-auto">
-              <rect width="150" height="150" rx="8" fill="white"/>
-              <!-- Corner Finder Patterns -->
-              <rect x="15" y="15" width="35" height="35" rx="4" fill="#2D6A4F"/>
-              <rect x="22" y="22" width="21" height="21" rx="2" fill="white"/>
-              <rect x="27" y="27" width="11" height="11" rx="1" fill="#2D6A4F"/>
-
-              <rect x="100" y="15" width="35" height="35" rx="4" fill="#2D6A4F"/>
-              <rect x="107" y="22" width="21" height="21" rx="2" fill="white"/>
-              <rect x="112" y="27" width="11" height="11" rx="1" fill="#2D6A4F"/>
-
-              <rect x="15" y="100" width="35" height="35" rx="4" fill="#2D6A4F"/>
-              <rect x="22" y="107" width="21" height="21" rx="2" fill="white"/>
-              <rect x="27" y="112" width="11" height="11" rx="1" fill="#2D6A4F"/>
-
-              <!-- QR Matrix Blocks -->
-              <rect x="60" y="18" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="75" y="18" width="7" height="7" fill="#BC6C25"/>
-              <rect x="60" y="32" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="82" y="32" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="18" y="60" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="32" y="75" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="105" y="60" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="118" y="75" width="7" height="7" fill="#52B788"/>
-              <rect x="60" y="105" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="75" y="118" width="7" height="7" fill="#2D6A4F"/>
-              <rect x="105" y="105" width="7" height="7" fill="#BC6C25"/>
-              <rect x="118" y="118" width="7" height="7" fill="#2D6A4F"/>
-
-              <!-- Central Telegram Insignia Badge -->
-              <circle cx="75" cy="75" r="16" fill="#229ED9"/>
-              <!-- Telegram Paper Plane -->
-              <path d="M68 74.5L78.5 68L70.5 77.5L70 82L73 79.5L77.5 82.5L82 66L66 72.5L68 74.5Z" fill="white"/>
-            </svg>
+          <div class="p-3 bg-white rounded-xl border border-[#ded8c8] inline-block shadow-inner">
+            <img src="./telegram-qr.png" alt="Telegram QR Code (@justhuntersal)" class="w-40 h-40 object-contain mx-auto rounded-lg">
           </div>
 
           <div class="font-mono text-xs text-ghibli-pine font-medium">@justhuntersal • Telegram</div>
@@ -934,3 +858,6 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+```
