@@ -1,15 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Voeuy Pisal — IT Educator & Supp and Web /web app builder</title>
+  <title>pisal@battambang:~ — ICT Teacher · Technical Support Engineer · Web Builder</title>
   
-  <!-- Fonts & Icons -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,23 +18,25 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['Literata', 'serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             khmer: ['"Kantumruy Pro"', 'sans-serif'],
-            mono: ['"Fira Code"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            ghibli: {
-              parchment: '#fcfaf5',
-              cream: '#f5f2e9',
-              card: '#ffffff',
-              pine: '#2d6a4f',
-              sage: '#52b788',
-              leaf: '#74c69d',
-              terracotta: '#bc6c25',
-              honey: '#dda15e',
-              soil: '#3d2b1f',
-              sky: '#e8f4f8'
+            lab: {
+              bg: '#0b1015',
+              panel: '#101720',
+              card: '#131c27',
+              border: '#223042',
+              terminal: '#070b0f',
+              green: '#22c55e',
+              emerald: '#10b981',
+              cyan: '#38bdf8',
+              amber: '#f59e0b',
+              rose: '#f43f5e',
+              text: '#e2e8f0',
+              muted: '#8b9bb0'
             }
           }
         }
@@ -44,648 +45,882 @@
   </script>
 
   <style>
+    :root {
+      --bg-dark: #0b1015;
+      --panel-dark: #101720;
+      --border-dark: #223042;
+      --accent-green: #22c55e;
+      --accent-cyan: #38bdf8;
+    }
+
     body {
-      background-color: #fbf9f5;
-      color: #2b2d2f;
+      background-color: #0b1015;
+      color: #e2e8f0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    
-    /* Ghibli warm paper-like subtle grain texture */
-    .bg-paper-grain {
-      background-image: radial-gradient(#d6cfbe 0.75px, transparent 0.75px), radial-gradient(#e4decb 0.75px, #fbf9f5 0.75px);
-      background-size: 30px 30px;
-      background-position: 0 0, 15px 15px;
+      overflow-x: hidden;
     }
 
-    /* Soft organic box shadows */
-    .ghibli-card {
-      box-shadow: 0 4px 20px -2px rgba(61, 43, 31, 0.05), 0 2px 6px -1px rgba(61, 43, 31, 0.03);
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* Engineering Lab Grid + Subtle Radial Glows */
+    .bg-lab-grid {
+      background-color: #0b1015;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 48%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     }
-    .ghibli-card:hover {
+
+    /* Subtle CRT Scanline Overlay */
+    .scanlines::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.08) 3px,
+        rgba(0, 0, 0, 0.08) 4px
+      );
+      opacity: 0.35;
+    }
+
+    /* Tech / Hardware Card */
+    .tech-card {
+      background: linear-gradient(180deg, rgba(19, 28, 39, 0.92) 0%, rgba(14, 21, 30, 0.95) 100%);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      box-shadow:
+        0 8px 28px -8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+    .tech-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px -4px rgba(45, 106, 79, 0.12), 0 4px 10px -2px rgba(61, 43, 31, 0.04);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow:
+        0 16px 36px -10px rgba(0, 0, 0, 0.7),
+        0 0 24px -6px rgba(34, 197, 94, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
-    /* Soot Sprite bobbing keyframes */
-    @keyframes bobble {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
+    /* Blinking CLI Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
-    .animate-bobble {
-      animation: bobble 3.5s ease-in-out infinite;
+    .cli-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.05em;
+      background-color: #22c55e;
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blinkCursor 1.05s infinite;
     }
 
-    /* Soft glow pulses */
-    @keyframes subtlePulse {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.03); }
+    /* Portrait HUD & Float Animation */
+    @keyframes hudFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
-    .pulse-subtle {
-      animation: subtlePulse 4s ease-in-out infinite;
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
+    @keyframes spriteBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-6px) scale(1.04, 0.96); }
+    }
+
+    .hud-float {
+      animation: hudFloat 5s ease-in-out infinite;
+    }
+    .radar-ring {
+      animation: radarSpin 18s linear infinite;
+    }
+    .sprite-hop {
+      animation: spriteBounce 2.8s ease-in-out infinite;
+    }
+    .portrait-zoom {
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
+    }
+    .group:hover .portrait-zoom {
+      transform: scale(1.07);
+      filter: contrast(1.05) saturate(1.08);
+    }
+
+    /* Scroll Reveal */
+    .reveal-cli {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .reveal-cli.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1015; }
+    ::-webkit-scrollbar-thumb { background: #233245; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334863; }
   </style>
 </head>
-<body class="relative min-h-screen bg-paper-grain selection:bg-ghibli-sage selection:text-white">
+<body class="relative min-h-screen bg-lab-grid scanlines selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Interactive Floating Leaves & Soot Sprites Background Canvas -->
-  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-10 w-full h-full opacity-80"></canvas>
+  <!-- Interactive Matrix/Telemetry Particle & Soot Sprite Canvas -->
+  <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-10 w-full h-full"></canvas>
 
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-30 bg-[#fbf9f5]/90 backdrop-blur-md border-b border-[#e9e3d5]">
-    <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full bg-ghibli-pine/10 border border-ghibli-pine/30 flex items-center justify-center text-ghibli-pine group-hover:scale-105 transition-transform text-lg">
-          🌱
+  <!-- Sticky Linux / Top Bar -->
+  <header class="sticky top-0 z-30 bg-[#0b1015]/85 backdrop-blur-xl border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-base group-hover:border-emerald-400 group-hover:bg-emerald-500/20 transition-all shrink-0">
+          >_
         </div>
-        <div>
-          <span class="font-serif font-bold text-lg text-ghibli-pine tracking-wide flex items-center gap-2">
-            Voeuy Pisal <span class="font-khmer font-normal text-sm text-[#5d675b]">· វឿយ ពិសាល</span>
-          </span>
-          <p class="text-xs text-[#7d8276] font-serif italic">IT Educator & Supp and Web /web app builder</p>
+        <div class="truncate">
+          <div class="font-mono font-semibold text-sm sm:text-base text-slate-100 flex items-center gap-2 truncate">
+            <span class="text-emerald-400">pisal</span><span class="text-slate-500">@</span><span class="text-sky-400">battambang</span><span class="text-slate-500">:</span><span class="text-amber-400">~</span>
+            <span class="font-khmer font-normal text-xs text-slate-400 hidden sm:inline">· វឿយ ពិសាល</span>
+          </div>
+          <p class="text-[11px] font-mono text-slate-400 truncate">ICT Teacher · Technical Support Engineer · Web Builder</p>
         </div>
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#4a5548]">
-        <a href="#teaching" class="hover:text-ghibli-pine transition-colors">Story & Teaching</a>
-        <a href="#journey" class="hover:text-ghibli-pine transition-colors">Journey</a>
-        <a href="#creations" class="hover:text-ghibli-pine transition-colors">Creations</a>
-        <a href="#craft" class="hover:text-ghibli-pine transition-colors">Craft & Tools</a>
-        <a href="#contact" class="hover:text-ghibli-pine transition-colors">Postbox</a>
+      <!-- CLI Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-900/90 border border-slate-800 px-2 py-1 rounded-xl font-mono text-xs text-slate-300">
+        <a href="#teaching" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/15 hover:text-emerald-300 transition-all">./lab</a>
+        <a href="#journey" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/15 hover:text-emerald-300 transition-all">./logs</a>
+        <a href="#creations" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/15 hover:text-emerald-300 transition-all">./builds</a>
+        <a href="#craft" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/15 hover:text-emerald-300 transition-all">./stack</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/15 hover:text-emerald-300 transition-all">./ping</a>
       </nav>
 
-      <!-- Mentorship Pill Button -->
-      <a href="#contact" class="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-full border border-ghibli-terracotta/40 bg-[#fef7ee] text-ghibli-terracotta hover:bg-ghibli-terracotta hover:text-white transition-all shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-        Open to Mentorship
-      </a>
+      <!-- System Status Pill -->
+      <button id="open-cli-btn" type="button" class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-3.5 py-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-all cursor-pointer shrink-0">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span>TTY: READY</span>
+      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main class="max-w-6xl mx-auto px-5 pt-12 pb-24 relative z-20 space-y-20">
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-5 pt-10 sm:pt-14 pb-24 relative z-20 space-y-24">
+
+    <!-- Hero Section with Live Interactive Linux Terminal -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ghibli-pine/10 text-ghibli-pine text-xs font-medium border border-ghibli-pine/20">
-          <span class="font-khmer">សួស្តី</span> •Jumreap sur• Welcome Traveler 🍃
+      <div class="lg:col-span-7 space-y-6 reveal-cli is-visible">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 font-mono text-xs text-emerald-300">
+          <span class="text-sky-400">$</span>
+          <span>uname -a</span>
+          <span class="text-slate-500">|</span>
+          <span class="font-khmer text-slate-300">សួស្តី</span>
+          <span class="text-slate-400">Battambang, KH</span>
         </div>
-        
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.18] text-[#1c2c20]">
-          Nurturing young minds in <span class="text-ghibli-pine italic">computing</span> & weaving resilient code.
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] tracking-tight text-white">
+          Teaching <span class="text-emerald-400">ICT</span>, diagnosing <span class="text-sky-400">networks</span> & shipping <span class="text-amber-300">web systems.</span>
         </h1>
 
-        <p class="text-[#515c4f] text-base sm:text-lg leading-relaxed font-sans">
-          I'm <strong class="text-ghibli-soil font-semibold">Voeuy Pisal</strong> (<span class="font-khmer font-normal">វឿយ ពិសាល</span>), an IT Educator & Supp and Web /web app builder from the west side orchard towns of Battambang. From planting first seeds of digital literacy in Grades 3–6 to weaving high-speed enterprise networks and resilient microservices.
+        <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+          I'm <strong class="text-white font-semibold">Voeuy Pisal</strong> (<span class="font-khmer text-emerald-300">វឿយ ពិសាល</span>). I work as an <strong class="text-emerald-300 font-semibold">ICT Teacher</strong> at <strong class="text-white">Good Neighbors</strong>, serve as a <strong class="text-sky-300 font-semibold">Technical Support Engineer</strong> at <strong class="text-white">Telnet</strong>, and build full-stack web & mobile applications across Linux and cloud environments.
         </p>
 
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#contact" class="px-6 py-3 rounded-xl bg-ghibli-terracotta text-white font-medium text-sm shadow-md hover:bg-[#a55c1e] transition-all flex items-center gap-2">
-            <span>✉️</span> Send a Letter (Contact)
+        <!-- Role Chips -->
+        <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+            [ICT_TEACHER] Good Neighbors
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-300">
+            [TECH_SUPPORT_ENG] Telnet
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300">
+            [WEB_DEV] Full-Stack
+          </span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#contact" class="px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-mono font-bold text-xs sm:text-sm hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+            <span>./send_letter.sh</span>
+            <span>→</span>
           </a>
-          <a href="#creations" class="px-6 py-3 rounded-xl bg-white border border-[#ded8c8] text-[#3f4a3e] font-medium text-sm hover:border-ghibli-pine hover:text-ghibli-pine transition-all shadow-sm flex items-center gap-2">
-            <span>🌾</span> Wander My Creations
+          <a href="#creations" class="px-5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-mono font-semibold text-xs sm:text-sm hover:border-sky-400 hover:text-sky-300 transition-all flex items-center gap-2">
+            <span>ls -la ./builds</span>
           </a>
         </div>
 
-        <div class="flex items-center gap-4 text-xs text-[#6e776a] pt-3 font-serif italic border-t border-[#e8e2d4]">
-          <span class="flex items-center gap-1.5 text-ghibli-soil font-sans font-medium not-italic">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-ghibli-soil animate-pulse"></span> 
-          </span>
-          <span>•</span>
-          <span>Patience, curiosity & kindness first</span>
+        <!-- Interactive Mini Linux Shell -->
+        <div id="interactive-shell" class="bg-[#070b0f] border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 text-slate-300">bash — interactive shell</span>
+            </div>
+            <span class="text-emerald-400/80">try: help · roles · net · stack</span>
+          </div>
+
+          <div id="shell-output" class="p-4 font-mono text-xs space-y-1.5 max-h-40 overflow-y-auto text-slate-300">
+            <div><span class="text-emerald-400">pisal@battambang</span>:<span class="text-sky-400">~</span>$ neofetch --brief</div>
+            <div class="text-slate-400 pl-2">
+              <span class="text-emerald-400">OS:</span> Linux / Windows 11 Dual-Lab  | 
+              <span class="text-sky-400">Role:</span> ICT Teacher @ Good Neighbors & Tech Support Eng @ Telnet
+            </div>
+            <div class="text-amber-300/90 pl-2">Type <span class="underline">help</span> and press Enter to run commands.</div>
+          </div>
+
+          <form id="shell-form" class="flex items-center gap-2 px-4 py-2.5 bg-[#0a0f14] border-t border-slate-800/90 font-mono text-xs">
+            <span class="text-emerald-400 shrink-0">pisal@bbm:~$</span>
+            <input id="shell-input" type="text" autocomplete="off" placeholder="help, whoami, roles, net, stack, clear..." class="w-full bg-transparent text-slate-100 placeholder-slate-600 focus:outline-none">
+            <button type="submit" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-300 text-[11px] font-semibold transition-colors shrink-0">RUN</button>
+          </form>
         </div>
       </div>
 
-      <!-- Sensei Portrait Card -->
-      <div class="lg:col-span-5">
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e5dfce] relative overflow-hidden group">
-          <div class="flex items-center justify-between text-xs text-[#7e8579] font-mono pb-3 border-b border-[#f0ebd9]">
-            <span class="flex items-center gap-1.5 text-ghibli-pine font-sans font-semibold">
-              <span>🏡</span> Sensei of the Village & Builder
+      <!-- Animated Engineer & Teacher Portrait Module -->
+      <div class="lg:col-span-5 reveal-cli is-visible" style="transition-delay: 120ms;">
+        <div class="tech-card p-6 rounded-3xl relative overflow-hidden group">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 pb-3.5 border-b border-slate-800">
+            <span class="flex items-center gap-2 text-emerald-400 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              /dev/identity/pisal
             </span>
-            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px]">Battambang, KH</span>
+            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[11px]">
+              UID 1000 · BTM
+            </span>
           </div>
 
-          <div class="mt-4 relative rounded-xl overflow-hidden bg-[#e8f1eb] aspect-[4/3] flex flex-col items-center justify-center text-center p-6 border border-[#d6e5da]">
-            <!-- Profile Photo with Soot Sprite Companion -->
-            <div class="relative mb-3 animate-bobble">
-              <div class="w-28 h-28 rounded-full overflow-hidden border-[3px] border-amber-500/80 shadow-md bg-sky-100">
-                <img src="./profile-photo.jpg" alt="Voeuy Pisal" class="w-full h-full object-cover object-top">
+          <!-- Cyber-Botanical Portrait Stage -->
+          <div class="mt-4 relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#0f1c29] via-[#112224] to-[#0d151e] py-8 px-6 flex flex-col items-center justify-center text-center border border-slate-800">
+            <!-- Subtle Grid Overlay -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(56,189,248,0.14),transparent_65%)] pointer-events-none"></div>
+
+            <!-- Floating Portrait with Rotating Telemetry Ring & Soot Sprite -->
+            <div class="relative mb-4 hud-float">
+              <!-- Rotating Dashed Ring -->
+              <div class="absolute -inset-3.5 rounded-full border border-dashed border-emerald-400/45 radar-ring pointer-events-none"></div>
+              <!-- Ambient Glow -->
+              <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-emerald-500 via-sky-400 to-amber-400 opacity-30 blur-md pointer-events-none"></div>
+
+              <!-- Profile Image (URL untouched) -->
+              <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-[3px] border-emerald-400/80 shadow-2xl bg-slate-900">
+                <img src="./profile-photo.jpg" alt="Voeuy Pisal" class="w-full h-full object-cover object-top portrait-zoom">
               </div>
-              <!-- Soot Sprite Companion -->
-              <div class="absolute -right-2 -bottom-1 w-8 h-8 bg-zinc-900 rounded-full flex items-center justify-center shadow-lg border border-zinc-700">
-                <div class="flex gap-1">
-                  <div class="w-2 h-2 rounded-full bg-white flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-black"></div></div>
-                  <div class="w-2 h-2 rounded-full bg-white flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-black"></div></div>
+
+              <!-- Soot Sprite Companion (Pupils track cursor) -->
+              <div class="sprite-hop absolute -right-2 -bottom-1 w-10 h-10 bg-slate-950 rounded-full flex items-center justify-center shadow-xl border-2 border-emerald-400/50 cursor-pointer" title="Soot Sprite daemon running">
+                <span class="absolute -top-2.5 -left-1.5 text-xs select-none">⚡</span>
+                <div class="flex gap-1.5">
+                  <div class="w-2.5 h-2.5 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                    <div class="soot-pupil w-1.5 h-1.5 rounded-full bg-black transition-transform duration-75"></div>
+                  </div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                    <div class="soot-pupil w-1.5 h-1.5 rounded-full bg-black transition-transform duration-75"></div>
+                  </div>
                 </div>
               </div>
             </div>
-            
-            <h3 class="font-serif font-bold text-xl text-[#223525]">Voeuy Pisal · វឿយ ពិសាល</h3>
-            <p class="text-xs text-[#526050] font-sans mt-0.5">Explore</p>
+
+            <h3 class="font-display font-bold text-2xl text-white relative z-10">
+              Voeuy Pisal <span class="font-khmer font-normal text-base text-emerald-300">· វឿយ ពិសាល</span>
+            </h3>
+            <p class="text-xs font-mono text-sky-300/90 mt-1 relative z-10">
+              ICT Teacher @ Good Neighbors · Tech Support @ Telnet
+            </p>
           </div>
 
-          <div class="mt-4 flex items-center justify-between text-xs text-[#707c6f]">
-            <span class="flex items-center gap-1.5 font-medium text-emerald-800">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Nurturing roots & riding the wind
+          <div class="mt-4 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="flex items-center gap-2 text-emerald-400">
+              <span>●</span> uptime: 99.9% packets & lessons
             </span>
-            <span class="font-mono text-[11px] text-[#91998e]">KH-02 · BBM-2026</span>
+            <span class="text-slate-500">UTC+7</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Key Metrics / Crests -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e6e0d0] flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-2xl flex items-center justify-center shrink-0">
-          🎓
+    <!-- System Telemetry / Key Metrics -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-cli">
+      <div class="tech-card p-6 rounded-2xl flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-mono text-xl flex items-center justify-center shrink-0">
+          EDU
         </div>
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Classroom Pedagogy</span>
-          <h4 class="font-serif font-bold text-2xl text-[#1f2b20]">Grades 3–6</h4>
-          <p class="text-xs text-[#616c5e] mt-0.5">Hands-on computer mentor at Good Neighbors Cambodia.</p>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">ICT Instruction</span>
+          <h4 class="font-display font-bold text-2xl text-white">Grades 3–6</h4>
+          <p class="text-xs text-slate-400 mt-0.5">ICT Teacher at Good Neighbors Cambodia.</p>
         </div>
       </div>
 
-      <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e6e0d0] flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 text-2xl flex items-center justify-center shrink-0">
-          📜
+      <div class="tech-card p-6 rounded-2xl flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/30 font-mono text-xl flex items-center justify-center shrink-0">
+          NET
         </div>
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Scholarship & Code</span>
-          <h4 class="font-serif font-bold text-2xl text-[#1f2b20]">Year 4 · IT</h4>
-          <p class="text-xs text-[#616c5e] mt-0.5">Programming specialization at Build Bright University.</p>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-sky-400">ISP & Field Ops</span>
+          <h4 class="font-display font-bold text-2xl text-white">Telnet ISP</h4>
+          <p class="text-xs text-slate-400 mt-0.5">Technical Support Engineer for FTTH, VLANs & routing.</p>
         </div>
       </div>
 
-      <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e6e0d0] flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-800 border border-amber-200 text-2xl flex items-center justify-center shrink-0">
-          🗣️
+      <div class="tech-card p-6 rounded-2xl flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/30 font-mono text-xl flex items-center justify-center shrink-0">
+          DEV
         </div>
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Dialogue & Outreach</span>
-          <h4 class="font-serif font-bold text-2xl text-[#1f2b20]">Bilingual</h4>
-          <p class="text-xs text-[#616c5e] mt-0.5">Native Khmer speaker paired with Level 12 Advanced English.</p>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Degree & Web</span>
+          <h4 class="font-display font-bold text-2xl text-white">Year 4 · IT</h4>
+          <p class="text-xs text-slate-400 mt-0.5">Programming major at Build Bright University.</p>
         </div>
       </div>
     </section>
 
-    <!-- Teaching Jutsu & Lab Modules -->
-    <section id="teaching" class="space-y-6">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">🍃 Teaching Jutsu & Lab Modules</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1f2d21] mt-1">From First Keystrokes to First Web Apps</h2>
-        <p class="text-sm text-[#5d685a] max-w-2xl mt-1">Like tending an orchard garden, every child learns through hands-on tactile discovery, patience, and encouraging feedback loops.</p>
+    <!-- Teaching & Lab Modules -->
+    <section id="teaching" class="space-y-7 reveal-cli">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">// ./lab/modules</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Classroom Pedagogy & Systems Practice</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md font-mono">
+          Breaking down complex commands, cables, and code into clear step-by-step practice.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <div class="text-2xl">📄</div>
-          <h4 class="font-serif font-bold text-lg text-[#202e22]">Microsoft Office Suite</h4>
-          <p class="text-xs text-[#596457] leading-relaxed">Document crafting, Excel structured tables & ledger math, PowerPoint storytelling tailored for practical office careers.</p>
-          <div class="text-[11px] font-mono text-emerald-800 bg-emerald-50 py-1 px-2.5 rounded-md inline-block">✓ Formatting, formulas & slides</div>
+        <div class="tech-card p-6 rounded-2xl space-y-3">
+          <div class="font-mono text-xs text-amber-400">[01 · OFFICE_SUITE]</div>
+          <h4 class="font-display font-bold text-lg text-white">Microsoft Office Suite</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Structured documents in Word, formulas & data tables in Excel, and clean slide decks in PowerPoint for students and teams.</p>
+          <div class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 py-1 px-2.5 rounded inline-block">word · excel · powerpoint</div>
         </div>
 
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <div class="text-2xl">⌨️</div>
-          <h4 class="font-serif font-bold text-lg text-[#202e22]">Khmer Unicode Typing</h4>
-          <p class="text-xs text-[#596457] leading-relaxed">Instilling rapid typing speed, home-row ergonomics, subscript consonants (<span class="font-khmer font-bold">ជើងអក្សរ</span>), and deep cultural pride in mother-tongue computing.</p>
-          <div class="text-[11px] font-mono text-emerald-800 bg-emerald-50 py-1 px-2.5 rounded-md inline-block">✓ 40+ WPM benchmarks & posture</div>
+        <div class="tech-card p-6 rounded-2xl space-y-3">
+          <div class="font-mono text-xs text-emerald-400">[02 · KH_UNICODE]</div>
+          <h4 class="font-display font-bold text-lg text-white">Khmer Unicode Typing</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Ergonomic touch-typing drills, home-row discipline, and subscript consonants (<span class="font-khmer text-emerald-300">ជើងអក្សរ</span>) for fast, accurate native typing.</p>
+          <div class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 py-1 px-2.5 rounded inline-block">wpm_drills · ergonomics</div>
         </div>
 
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <div class="text-2xl">🌐</div>
-          <h4 class="font-serif font-bold text-lg text-[#202e22]">Network & Routing Basics</h4>
-          <p class="text-xs text-[#596457] leading-relaxed">Demystifying Wi-Fi channels (2.4GHz vs 5GHz), gateways, subnets, DHCP leasing, crimping RJ45 cables, and physical patch-panel tracing.</p>
-          <div class="text-[11px] font-mono text-emerald-800 bg-emerald-50 py-1 px-2.5 rounded-md inline-block">✓ Hands-on physical cabling & routers</div>
+        <div class="tech-card p-6 rounded-2xl space-y-3">
+          <div class="font-mono text-xs text-sky-400">[03 · NETWORK_OPS]</div>
+          <h4 class="font-display font-bold text-lg text-white">Network & ISP Diagnostics</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Configuring PPPoE & static IPs, VLAN routing, ONT/ONU & MikroTik devices, Wi-Fi channels, and RJ45 structured cabling.</p>
+          <div class="text-[11px] font-mono text-sky-300 bg-sky-500/10 border border-sky-500/20 py-1 px-2.5 rounded inline-block">pppoe · vlan · ftth</div>
         </div>
 
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <div class="text-2xl">💻</div>
-          <h4 class="font-serif font-bold text-lg text-[#202e22]">Intro to Programming</h4>
-          <p class="text-xs text-[#596457] leading-relaxed">First magical steps into HTML5 canvas tags, CSS styling palettes, and interactive JavaScript logic. Turning abstract puzzles into colorful web buttons.</p>
-          <div class="text-[11px] font-mono text-emerald-800 bg-emerald-50 py-1 px-2.5 rounded-md inline-block">✓ HTML5, CSS3, DOM & logic</div>
+        <div class="tech-card p-6 rounded-2xl space-y-3">
+          <div class="font-mono text-xs text-emerald-400">[04 · FULL_STACK]</div>
+          <h4 class="font-display font-bold text-lg text-white">Web & App Engineering</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Building web and mobile applications with Spring Boot, Laravel, Vue 3, React, and Flutter backed by relational & cache stores.</p>
+          <div class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 py-1 px-2.5 rounded inline-block">api · frontend · mobile</div>
         </div>
 
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <div class="text-2xl">🤖</div>
-          <h4 class="font-serif font-bold text-lg text-[#202e22]">Safe & Ethical AI Use</h4>
-          <p class="text-xs text-[#596457] leading-relaxed">Guiding young researchers to write thoughtful prompts, cross-examine hallucinated facts, cite original sources, and uphold intellectual honesty.</p>
-          <div class="text-[11px] font-mono text-emerald-800 bg-emerald-50 py-1 px-2.5 rounded-md inline-block">✓ Prompt sanity & fact verification</div>
+        <div class="tech-card p-6 rounded-2xl space-y-3">
+          <div class="font-mono text-xs text-sky-400">[05 · AI_WORKFLOWS]</div>
+          <h4 class="font-display font-bold text-lg text-white">Practical AI & CLI Tooling</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Using LLMs and terminal agents for rapid prototyping, debugging, and research while verifying outputs and keeping fundamentals sharp.</p>
+          <div class="text-[11px] font-mono text-sky-300 bg-sky-500/10 border border-sky-500/20 py-1 px-2.5 rounded inline-block">cli_agents · verification</div>
         </div>
 
-        <div class="ghibli-card bg-gradient-to-br from-[#2d6a4f] to-[#1e4c37] p-5 rounded-2xl text-white space-y-3 shadow-md">
-          <div class="text-2xl">🌿</div>
-          <h4 class="font-serif font-bold text-lg">The Classroom Garden Rule</h4>
-          <p class="text-xs text-emerald-100 leading-relaxed font-serif italic">
-            "No student is broken; some simply need the soil loosened and a little quiet sunlight. Every error code in our lab is a signpost, not a failure."
+        <div class="tech-card bg-gradient-to-br from-emerald-950/90 to-slate-900 p-6 rounded-2xl space-y-3 border-emerald-500/40">
+          <div class="font-mono text-xs text-emerald-400">[ROOT@LAB ~]$ cat motto.txt</div>
+          <h4 class="font-display font-bold text-lg text-white">Lab & Field Principle</h4>
+          <p class="text-xs text-emerald-100/90 leading-relaxed font-mono">
+            "Every error message and every dropped link has a reason. Stay calm, inspect the logs, and guide learners one step at a time."
           </p>
-          <div class="text-[11px] font-mono text-emerald-200">― Voeuy Pisal • Lab Motto</div>
+          <div class="text-[11px] font-mono text-emerald-400 pt-1">exit 0 · Voeuy Pisal</div>
         </div>
       </div>
     </section>
 
-    <!-- Experience as Train Tickets -->
-    <section id="journey" class="space-y-6">
+    <!-- Experience / System Logs -->
+    <section id="journey" class="space-y-7 reveal-cli">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">🎟️ Waypoints & Footpaths</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1f2d21] mt-1">Station Tickets & Chronicles</h2>
-        <p class="text-sm text-[#5d685a]">Every stop on the countryside rail has strengthened my dual paths: guiding students in classrooms and routing high-bandwidth enterprise lines.</p>
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">// ./logs/experience.log</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Work & Field Chronicles</h2>
+        <p class="text-sm text-slate-400 mt-1 font-mono">Production ISP technical support alongside hands-on ICT teaching.</p>
       </div>
 
-      <div class="space-y-4">
-        <!-- Ticket 1: Good Neighbors Cambodia -->
-        <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e7e1d1] flex flex-col md:flex-row justify-between gap-6 relative overflow-hidden">
-          <div class="space-y-2.5">
+      <div class="space-y-5">
+        <!-- Telnet Co., Ltd. -->
+        <div class="tech-card p-6 sm:p-7 rounded-3xl flex flex-col md:flex-row justify-between gap-6">
+          <div class="space-y-3">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded">
-                Feb 2025 – Sep 2025 · Battambang Lab
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-full">
+                ISP & Enterprise Field Ops
               </span>
-              <!-- Good Neighbors Official Logo -->
-              <span class="inline-flex items-center gap-2 bg-white border border-emerald-200/80 px-2.5 py-1 rounded-full shadow-xs">
-                <img src="./good-neighbors-logo.webp" alt="Good Neighbors Cambodia" class="h-4 w-auto object-contain">
-              </span>
-            </div>
-            
-            <h3 class="font-serif font-bold text-xl text-[#1e2a1f]">Computer Teacher & Lab Administrator</h3>
-            <p class="text-sm font-semibold text-ghibli-pine">Good Neighbors Cambodia</p>
-            <p class="text-xs text-[#535e51] max-w-2xl leading-relaxed">
-              Led hands-on computing courses for rural students across Grades 3 to 6. Designed step-by-step visual curriculums, built student achievement evaluation dossiers, and maintained 99%+ uptime across desktop PCs, keyboards, printers, and localized network bridges.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <span class="text-[11px] bg-[#f4f1e6] px-2.5 py-0.5 rounded text-[#4b5548]">Classroom Pedagogy</span>
-              <span class="text-[11px] bg-[#f4f1e6] px-2.5 py-0.5 rounded text-[#4b5548]">Lab Hardware Maintenance</span>
-              <span class="text-[11px] bg-[#f4f1e6] px-2.5 py-0.5 rounded text-[#4b5548]">Assessment Dossiers</span>
-            </div>
-          </div>
-          <div class="md:text-right border-t md:border-t-0 md:border-l border-[#eee8db] pt-4 md:pt-0 md:pl-6 flex flex-col justify-center items-start md:items-end min-w-[140px]">
-            <span class="font-serif font-bold text-3xl text-ghibli-pine">99.4%</span>
-            <span class="text-xs text-[#6e7769]">Lab Hardware Uptime</span>
-            <span class="text-[11px] text-emerald-700 font-mono mt-2">✓ Completed with Honors</span>
-          </div>
-        </div>
-
-        <!-- Ticket 2: Telnet Co., Ltd. -->
-        <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e7e1d1] flex flex-col md:flex-row justify-between gap-6 relative overflow-hidden">
-          <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-sky-800 bg-sky-50 px-2.5 py-1 rounded">
-                6-Month Enterprise Deployment · Field Operations
-              </span>
-              <!-- Telnet Official Logo -->
-              <span class="inline-flex items-center gap-2 bg-white border border-sky-200/80 px-2.5 py-1 rounded-full shadow-xs">
+              <!-- Telnet Official Logo (URL untouched) -->
+              <span class="inline-flex items-center gap-2 bg-white px-3 py-1 rounded-full shadow-sm">
                 <img src="./telnet-logo.png" alt="Telnet Co., Ltd." class="h-4 w-auto object-contain">
               </span>
             </div>
-            
-            <h3 class="font-serif font-bold text-xl text-[#1e2a1f]">Technical Support Engineer</h3>
-            <p class="text-sm font-semibold text-ghibli-pine">Telnet Co., Ltd.</p>
-            <p class="text-xs text-[#535e51] max-w-2xl leading-relaxed">
-              Provided high-pressure on-site and remote networking solutions for hospitality resorts, local banks, and enterprise offices. Configured high-performance commercial routers, PPPoE dialers, static IP provisioning, VLAN segments, and taught non-technical business staff how to diagnose connection issues.
+
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Technical Support Engineer</h3>
+              <p class="text-sm font-mono text-sky-400">Telnet Co., Ltd.</p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300/90 max-w-2xl leading-relaxed">
+              Provided remote and on-site technical support for residential, commercial, and hospitality fiber connections. Handled PPPoE credential setups, static/dynamic IP configurations, VLAN segmentation, ONT/ONU and MikroTik switch troubleshooting, and clear customer guidance.
             </p>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <span class="text-[11px] bg-[#f4f1e6] px-2.5 py-0.5 rounded text-[#4b5548]">PPPoE & Static IP</span>
-              <span class="text-[11px] bg-[#f4f1e6] px-2.5 py-0.5 rounded text-[#4b5548]">VLAN Architecture</span>
-              <span class="text-[11px] bg-[#f4f1e6] px-2.5 py-0.5 rounded text-[#4b5548]">Client Field Education</span>
+
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
+              <span class="bg-slate-900 border border-slate-700/80 px-3 py-1 rounded-lg text-slate-300">PPPoE & Static IP</span>
+              <span class="bg-slate-900 border border-slate-700/80 px-3 py-1 rounded-lg text-slate-300">VLAN & Routing</span>
+              <span class="bg-slate-900 border border-slate-700/80 px-3 py-1 rounded-lg text-slate-300">FTTH & ONT Support</span>
             </div>
           </div>
-          <div class="md:text-right border-t md:border-t-0 md:border-l border-[#eee8db] pt-4 md:pt-0 md:pl-6 flex flex-col justify-center items-start md:items-end min-w-[140px]">
-            <span class="font-serif font-bold text-3xl text-sky-800">50+</span>
-            <span class="text-xs text-[#6e7769]">Nodes Provisioned</span>
-            <span class="text-[11px] text-sky-700 font-mono mt-2">✓ Enterprise SLA Met</span>
+
+          <div class="md:text-right border-t md:border-t-0 md:border-l border-dashed border-slate-700/80 pt-4 md:pt-0 md:pl-7 flex flex-col justify-center items-start md:items-end min-w-[155px] font-mono">
+            <span class="font-bold text-3xl text-sky-400">50+</span>
+            <span class="text-xs text-slate-400">Nodes Configured</span>
+            <span class="text-[11px] text-emerald-400 mt-2 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded">[STATUS: ACTIVE_EXP]</span>
+          </div>
+        </div>
+
+        <!-- Good Neighbors Cambodia -->
+        <div class="tech-card p-6 sm:p-7 rounded-3xl flex flex-col md:flex-row justify-between gap-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
+                Feb 2025 – Sep 2025 · Battambang
+              </span>
+              <!-- Good Neighbors Official Logo (URL untouched) -->
+              <span class="inline-flex items-center gap-2 bg-white px-3 py-1 rounded-full shadow-sm">
+                <img src="./good-neighbors-logo.webp" alt="Good Neighbors Cambodia" class="h-4 w-auto object-contain">
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white">ICT Teacher</h3>
+              <p class="text-sm font-mono text-emerald-400">Good Neighbors Cambodia</p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300/90 max-w-2xl leading-relaxed">
+              Taught foundational ICT skills to Grades 3–6 students, including Khmer Unicode typing, Microsoft Word, Excel, and PowerPoint. Managed classroom lessons, student assessments, attendance records, and lab PC/network maintenance.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
+              <span class="bg-slate-900 border border-slate-700/80 px-3 py-1 rounded-lg text-slate-300">ICT Teaching (Grades 3–6)</span>
+              <span class="bg-slate-900 border border-slate-700/80 px-3 py-1 rounded-lg text-slate-300">Khmer Unicode & Office</span>
+              <span class="bg-slate-900 border border-slate-700/80 px-3 py-1 rounded-lg text-slate-300">Lab PC Maintenance</span>
+            </div>
+          </div>
+
+          <div class="md:text-right border-t md:border-t-0 md:border-l border-dashed border-slate-700/80 pt-4 md:pt-0 md:pl-7 flex flex-col justify-center items-start md:items-end min-w-[155px] font-mono">
+            <span class="font-bold text-3xl text-emerald-400">99.4%</span>
+            <span class="text-xs text-slate-400">Lab Uptime</span>
+            <span class="text-[11px] text-emerald-400 mt-2 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded">[STATUS: COMPLETED]</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Systems & Architecture Creations -->
-    <section id="creations" class="space-y-6">
+    <section id="creations" class="space-y-7 reveal-cli">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">🛠️ Creations & Architectures</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1f2d21] mt-1">Systems Handcrafted from Scratch</h2>
-        <p class="text-sm text-[#5d685a]">Bridging the physical landscapes of Cambodia with modern software craft: high-concurrency transit booking and resilient physical mesh networks.</p>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">// ./builds/repositories</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Builds & Network Topologies</h2>
+        <p class="text-sm text-slate-400 mt-1 font-mono">Full-stack software and multi-node network architectures engineered for reliability.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Project 1 -->
-        <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e8e2d2] flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-800 font-medium border border-amber-200">Full-Stack Architecture</span>
-              <a href="https://github.com/insal0077" target="_blank" class="text-xs font-mono text-ghibli-pine hover:underline flex items-center gap-1">github.com/insal0077 ↗</a>
+        <div class="tech-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between space-y-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 font-semibold border border-amber-500/30">full-stack</span>
+              <a href="https://github.com/insal0077" target="_blank" class="text-sky-400 hover:underline flex items-center gap-1">github.com/insal0077 ↗</a>
             </div>
-            <h3 class="font-serif font-bold text-2xl text-[#1f2d21]">Conbus (ConvenienceBus) — Cambodia Transit Ecosystem</h3>
-            <p class="text-xs text-[#556152] leading-relaxed">
-              A nationwide bus ticketing platform built specifically for Cambodia's regional transport routes (Phnom Penh, Siem Reap, Battambang, Sihanoukville). Designed to handle flash-seat booking during national Khmer holidays without race conditions.
+            <h3 class="font-display font-bold text-2xl text-white">Conbus (ConvenienceBus) — Cambodia Transit System</h3>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              A bus ticket booking and dispatch platform built for Cambodian inter-city routes (Phnom Penh, Siem Reap, Battambang, Sihanoukville), using queued workflows and seat locks to prevent double bookings under heavy load.
             </p>
-            
-            <!-- Architecture Flow -->
-            <div class="p-3 bg-[#f8f6f0] rounded-xl border border-[#ded8c8] text-[11px] font-mono space-y-1.5">
-              <div class="text-[10px] uppercase font-bold text-[#7d8778]">Microservice Pipeline:</div>
+
+            <div class="p-3.5 bg-[#070b0f] rounded-2xl border border-slate-800 text-[11px] font-mono space-y-2">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">pipeline.yml:</div>
               <div class="grid grid-cols-4 gap-2 text-center">
-                <div class="bg-white p-2 rounded border border-[#e2dccf]">
-                  <strong class="block text-emerald-800">Vue 3</strong>
-                  <span class="text-[9px] text-[#788273]">Frontend</span>
+                <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                  <strong class="block text-emerald-400">Vue 3</strong>
+                  <span class="text-[9px] text-slate-400">client</span>
                 </div>
-                <div class="bg-white p-2 rounded border border-[#e2dccf]">
-                  <strong class="block text-emerald-800">Spring</strong>
-                  <span class="text-[9px] text-[#788273]">Services</span>
+                <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                  <strong class="block text-sky-400">Spring</strong>
+                  <span class="text-[9px] text-slate-400">backend</span>
                 </div>
-                <div class="bg-white p-2 rounded border border-[#e2dccf]">
-                  <strong class="block text-emerald-800">RabbitMQ</strong>
-                  <span class="text-[9px] text-[#788273]">Queueing</span>
+                <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                  <strong class="block text-amber-400">RabbitMQ</strong>
+                  <span class="text-[9px] text-slate-400">queue</span>
                 </div>
-                <div class="bg-white p-2 rounded border border-[#e2dccf]">
-                  <strong class="block text-emerald-800">Redis</strong>
-                  <span class="text-[9px] text-[#788273]">Seat Lock</span>
+                <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                  <strong class="block text-emerald-400">Redis</strong>
+                  <span class="text-[9px] text-slate-400">lock</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between text-xs pt-3 border-t border-[#f0ebd9] text-[#6d7768]">
-            <span>Zero duplicate booking seats across concurrent checkout sessions</span>
-            <span class="text-lg">🎫</span>
+          <div class="flex items-center justify-between text-xs font-mono pt-3 border-t border-slate-800 text-slate-400">
+            <span>atomic seat reservation · multi-client</span>
+            <span class="text-emerald-400">v2.0</span>
           </div>
         </div>
 
         <!-- Project 2 -->
-        <div class="ghibli-card bg-white p-6 rounded-2xl border border-[#e8e2d2] flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="px-2.5 py-1 rounded bg-sky-50 text-sky-800 font-medium border border-sky-200">Physical Infrastructure</span>
-              <span class="text-xs font-mono text-[#788273]">Battambang Multi-Story</span>
+        <div class="tech-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between space-y-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 font-semibold border border-sky-500/30">network-topo</span>
+              <span class="text-slate-400">Battambang · Multi-Floor</span>
             </div>
-            <h3 class="font-serif font-bold text-2xl text-[#1f2d21]">Whole-Building Enterprise Mesh & Structured Cabling</h3>
-            <p class="text-xs text-[#556152] leading-relaxed">
-              Engineered full network topology for a multi-floor commercial complex. Deployed high-density enterprise APs with 802.11k/v seamless client roaming, segregated guest & management VLANs, and dual-WAN PPPoE failover.
+            <h3 class="font-display font-bold text-2xl text-white">Multi-Floor Enterprise Wi-Fi & VLAN Mesh</h3>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              Structured cabling and wireless access-point topology for a multi-story facility with isolated guest/staff VLANs, PPPoE WAN handling, and seamless roaming across floors.
             </p>
 
-            <!-- Topology Graphic -->
-            <div class="p-3.5 bg-[#f8f6f0] rounded-xl border border-[#ded8c8] flex items-center justify-center">
-              <svg width="260" height="70" viewBox="0 0 260 70" fill="none" class="text-xs font-mono">
-                <line x1="45" y1="35" x2="110" y2="35" stroke="#74C69D" stroke-width="2"/>
-                <line x1="110" y1="35" x2="180" y2="20" stroke="#74C69D" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="110" y1="35" x2="180" y2="50" stroke="#74C69D" stroke-width="1.5" stroke-dasharray="3 3"/>
-                
-                <rect x="5" y="23" width="40" height="24" rx="4" fill="#E8F4F8" stroke="#38BDF8"/>
-                <text x="12" y="39" font-size="9" fill="#0369A1">ISP WAN</text>
-                
-                <rect x="110" y="23" width="40" height="24" rx="4" fill="#E8F1EB" stroke="#2D6A4F"/>
-                <text x="118" y="39" font-size="9" fill="#2D6A4F">Router</text>
-                
-                <circle cx="195" cy="20" r="10" fill="#FEF3C7" stroke="#D97706"/>
-                <text x="187" y="23" font-size="8" fill="#B45309">AP 1</text>
-                
-                <circle cx="195" cy="50" r="10" fill="#FEF3C7" stroke="#D97706"/>
-                <text x="187" y="53" font-size="8" fill="#B45309">AP 2</text>
+            <div class="p-3.5 bg-[#070b0f] rounded-2xl border border-slate-800 flex items-center justify-center">
+              <svg width="270" height="72" viewBox="0 0 270 72" fill="none" class="text-xs font-mono">
+                <line x1="48" y1="36" x2="115" y2="36" stroke="#22c55e" stroke-width="2"/>
+                <line x1="115" y1="36" x2="188" y2="20" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="115" y1="36" x2="188" y2="52" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+                <rect x="6" y="24" width="42" height="24" rx="5" fill="#0f172a" stroke="#38bdf8"/>
+                <text x="12" y="40" font-size="9" fill="#7dd3fc">WAN/ISP</text>
+
+                <rect x="115" y="24" width="44" height="24" rx="5" fill="#0f172a" stroke="#22c55e"/>
+                <text x="122" y="40" font-size="9" fill="#86efac">Router</text>
+
+                <circle cx="202" cy="20" r="11" fill="#0f172a" stroke="#f59e0b"/>
+                <text x="193" y="23" font-size="8" fill="#fcd34d">AP-1</text>
+
+                <circle cx="202" cy="52" r="11" fill="#0f172a" stroke="#f59e0b"/>
+                <text x="193" y="55" font-size="8" fill="#fcd34d">AP-2</text>
               </svg>
             </div>
           </div>
 
-          <div class="flex items-center justify-between text-xs pt-3 border-t border-[#f0ebd9] text-[#6d7768]">
-            <span>Intelligent 5GHz handoff between floors & guest isolation</span>
-            <span class="text-lg">📡</span>
+          <div class="flex items-center justify-between text-xs font-mono pt-3 border-t border-slate-800 text-slate-400">
+            <span>vlan-isolated · dual-band roaming</span>
+            <span class="text-sky-400">ONLINE</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Practical Tools Shelf with AI Brand Logos -->
-    <section id="craft" class="space-y-6">
+    <!-- Stack & Toolchest with AI Brand Logos -->
+    <section id="craft" class="space-y-7 reveal-cli">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">🧰 Inventory & Toolchest</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1f2d21] mt-1">Shelves of Craft & Practical Tools</h2>
-        <p class="text-sm text-[#5d685a]">Every tool is kept sharp and oiled—from classroom whiteboard markers to Linux bash consoles and enterprise Spring frameworks.</p>
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">// ./stack/binaries</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Stack, CLI Tools & Teaching Kit</h2>
+        <p class="text-sm text-slate-400 mt-1 font-mono">Languages, frameworks, networking utilities, and AI assistants in daily rotation.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- AI Systems & Prompting with Local Logos -->
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3 sm:col-span-2 lg:col-span-1">
-          <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
-            <span>✨</span> AI Systems & Prompting
+        <!-- AI Systems & Prompting with Local Logos (URLs untouched) -->
+        <div class="tech-card p-5 rounded-2xl space-y-3 sm:col-span-2 lg:col-span-1">
+          <h4 class="font-mono font-bold text-sm text-emerald-400 flex items-center gap-2">
+            <span>></span> ai_assistants.json
           </h4>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <!-- Claude -->
-            <div class="flex items-center gap-2 p-2 rounded-xl bg-[#faf5f0] border border-[#e8ded2]">
-              <img src="./claude-logo.png" alt="Claude" class="h-5 w-auto max-w-[46px] object-contain shrink-0">
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/90 border border-slate-800">
+              <img src="./claude-logo.png" alt="Claude" class="h-5 w-auto max-w-[46px] object-contain shrink-0 bg-white/95 rounded p-0.5">
               <div class="min-w-0">
-                <span class="font-semibold text-[#8a4413] block text-[11px] truncate">Claude 3.7</span>
-                <span class="text-[9px] text-[#7c6a58] block">Sonnet</span>
+                <span class="font-mono font-semibold text-amber-300 block text-[11px] truncate">Claude</span>
+                <span class="text-[9px] font-mono text-slate-400 block">Sonnet / CLI</span>
               </div>
             </div>
 
             <!-- ChatGPT -->
-            <div class="flex items-center gap-2 p-2 rounded-xl bg-[#f0f9f4] border border-[#d2ecd9]">
-              <img src="./chatgpt-logo.png" alt="ChatGPT" class="w-5 h-5 object-contain shrink-0">
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/90 border border-slate-800">
+              <img src="./chatgpt-logo.png" alt="ChatGPT" class="w-5 h-5 object-contain shrink-0 bg-white/95 rounded p-0.5">
               <div class="min-w-0">
-                <span class="font-semibold text-[#0e7458] block text-[11px] truncate">ChatGPT</span>
-                <span class="text-[9px] text-[#558273] block">OpenAI</span>
+                <span class="font-mono font-semibold text-emerald-300 block text-[11px] truncate">ChatGPT</span>
+                <span class="text-[9px] font-mono text-slate-400 block">OpenAI</span>
               </div>
             </div>
 
             <!-- Gemini -->
-            <div class="flex items-center gap-2 p-2 rounded-xl bg-[#f0f4fc] border border-[#d3ddf8]">
-              <img src="./gemini-logo.webp" alt="Gemini" class="h-5 w-auto max-w-[46px] object-contain shrink-0">
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/90 border border-slate-800">
+              <img src="./gemini-logo.webp" alt="Gemini" class="h-5 w-auto max-w-[46px] object-contain shrink-0 bg-white/95 rounded p-0.5">
               <div class="min-w-0">
-                <span class="font-semibold text-[#1e40af] block text-[11px] truncate">Gemini</span>
-                <span class="text-[9px] text-[#5e709e] block">Flash / Pro</span>
+                <span class="font-mono font-semibold text-sky-300 block text-[11px] truncate">Gemini</span>
+                <span class="text-[9px] font-mono text-slate-400 block">Pro / Flash</span>
               </div>
             </div>
 
             <!-- Perplexity -->
-            <div class="flex items-center gap-2 p-2 rounded-xl bg-[#f0fbf9] border border-[#cbeee7]">
-              <img src="./perplexity-logo.png" alt="Perplexity" class="w-5 h-5 object-contain shrink-0">
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-900/90 border border-slate-800">
+              <img src="./perplexity-logo.png" alt="Perplexity" class="w-5 h-5 object-contain shrink-0 bg-white/95 rounded p-0.5">
               <div class="min-w-0">
-                <span class="font-semibold text-[#0f766e] block text-[11px] truncate">Perplexity</span>
-                <span class="text-[9px] text-[#53827d] block">Search</span>
+                <span class="font-mono font-semibold text-teal-300 block text-[11px] truncate">Perplexity</span>
+                <span class="text-[9px] font-mono text-slate-400 block">Search</span>
               </div>
             </div>
           </div>
-          <div class="text-[11px] text-[#6d7768] font-mono bg-[#f8f6f0] px-3 py-1.5 rounded-lg flex items-center justify-between">
-            <span>Cognitive Prompt Architecture</span>
-            <span class="text-ghibli-pine">✓ Tested</span>
+          <div class="text-[11px] text-slate-300 font-mono bg-[#070b0f] border border-slate-800 px-3 py-1.5 rounded-lg flex items-center justify-between">
+            <span>prompt_engineering</span>
+            <span class="text-emerald-400">[ACTIVE]</span>
           </div>
         </div>
 
         <!-- Pedagogy & Education -->
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
-            <span>🌱</span> Pedagogy & Education
+        <div class="tech-card p-5 rounded-2xl space-y-3">
+          <h4 class="font-mono font-bold text-sm text-emerald-400 flex items-center gap-2">
+            <span>></span> ict_teaching.sh
           </h4>
-          <div class="flex flex-wrap gap-1.5 text-xs text-[#4b5548]">
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Curriculum Design</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Hands-on Lab Guidance</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Student Assessments</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Empathetic Mentoring</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Visual Analogies</span>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-300">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Lesson Planning</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Hands-on Lab Demos</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Student Grading</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Patient Mentoring</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Visual Examples</span>
           </div>
         </div>
 
         <!-- Software Development -->
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
-            <span>💻</span> Software Development
+        <div class="tech-card p-5 rounded-2xl space-y-3">
+          <h4 class="font-mono font-bold text-sm text-sky-400 flex items-center gap-2">
+            <span>></span> dev_stack.list
           </h4>
-          <div class="flex flex-wrap gap-1.5 text-xs text-[#4b5548]">
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Java</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Spring Boot</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">PHP / Laravel</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Vue 3</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">TypeScript</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Tailwind CSS</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">MySQL / Redis</span>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-300">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Java</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Spring Boot</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">PHP / Laravel</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Vue 3</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">TypeScript</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Tailwind CSS</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">MySQL / Redis</span>
           </div>
         </div>
 
         <!-- Networks & Field Ops -->
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
-            <span>📡</span> Networks & Field Ops
+        <div class="tech-card p-5 rounded-2xl space-y-3">
+          <h4 class="font-mono font-bold text-sm text-sky-400 flex items-center gap-2">
+            <span>></span> net_ops.conf
           </h4>
-          <div class="flex flex-wrap gap-1.5 text-xs text-[#4b5548]">
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Router Configuration</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Wi-Fi Access Points</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">PPPoE & Static IP</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">LAN/WAN Troubleshooting</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Terminal CLI</span>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-300">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Routers & Switches</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Access Points</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">PPPoE & Static IP</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">LAN/WAN Debug</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Linux CLI</span>
           </div>
         </div>
 
         <!-- Office & Language Utilities -->
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
-            <span>📑</span> Office & Language Utilities
+        <div class="tech-card p-5 rounded-2xl space-y-3">
+          <h4 class="font-mono font-bold text-sm text-amber-400 flex items-center gap-2">
+            <span>></span> office_utils.pkg
           </h4>
-          <div class="flex flex-wrap gap-1.5 text-xs text-[#4b5548]">
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Microsoft Word Docs</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Excel Ledger Analysis</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">PowerPoint Presentation</span>
-            <span class="px-2.5 py-1 bg-[#f7f5ed] rounded-lg">Khmer Unicode Mastery</span>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-300">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">MS Word</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">MS Excel</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">MS PowerPoint</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-lg">Khmer Unicode</span>
           </div>
         </div>
 
-        <!-- Languages & Culture -->
-        <div class="ghibli-card bg-white p-5 rounded-2xl border border-[#e8e2d2] space-y-3">
-          <h4 class="font-serif font-bold text-base text-ghibli-pine flex items-center gap-2">
-            <span>🌏</span> Languages & Culture
+        <!-- Languages -->
+        <div class="tech-card p-5 rounded-2xl space-y-3">
+          <h4 class="font-mono font-bold text-sm text-emerald-400 flex items-center gap-2">
+            <span>></span> locale -a
           </h4>
-          <div class="space-y-2">
-            <span class="block px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg text-xs font-semibold">Khmer (Native • <span class="font-khmer">ភាសាខ្មែរ</span>)</span>
-            <span class="block px-3 py-1.5 bg-sky-50 text-sky-800 rounded-lg text-xs font-semibold">English (Level 12 • Fluent Bilingual)</span>
+          <div class="space-y-2 font-mono text-xs">
+            <span class="block px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 rounded-lg font-semibold">km_KH.UTF-8 (Native · <span class="font-khmer">ភាសាខ្មែរ</span>)</span>
+            <span class="block px-3 py-1.5 bg-sky-500/10 border border-sky-500/25 text-sky-300 rounded-lg font-semibold">en_US.UTF-8 (Level 12 · Bilingual)</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Postbox & Contact Section with Telegram QR -->
-    <section id="contact" class="space-y-6">
+    <!-- Contact / Ping Section with Telegram QR -->
+    <section id="contact" class="space-y-7 reveal-cli">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-ghibli-terracotta">📮 Battambang Village Postbox</span>
-        <h2 class="font-serif text-3xl font-bold text-[#1f2d21] mt-1">Leave a Message or Request a Teaching Demo</h2>
-        <p class="text-sm text-[#5d685a]">Whether you want to build a school curriculum, configure a rural campus network, or collaborate on a software architecture—my postbox is always open with warm tea.</p>
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">// ./ping/connect</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Open a Channel or Send a Dispatch</h2>
+        <p class="text-sm text-slate-400 mt-1 font-mono">Reach out for ICT teaching, technical support & networking, or full-stack web projects.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Interactive Letter Form -->
-        <div class="lg:col-span-7 ghibli-card bg-white p-7 rounded-2xl border border-[#e8e2d2] space-y-5">
-          <!-- Quick Contact Direct Badges -->
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#f6f3ea] text-xs font-mono text-[#3a4437]">
-              <span>✉️</span> voeuypisal@gmail.com
-              <button onclick="navigator.clipboard.writeText('voeuypisal@gmail.com'); alert('Copied voeuypisal@gmail.com to clipboard!');" class="text-ghibli-pine font-bold hover:underline ml-1">Copy</button>
+        <!-- Interactive Dispatch Form -->
+        <div class="lg:col-span-7 tech-card p-6 sm:p-7 rounded-3xl space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">
+              <span>✉</span> voeuypisal@gmail.com
+              <button type="button" onclick="navigator.clipboard.writeText('voeuypisal@gmail.com'); alert('Copied voeuypisal@gmail.com to clipboard!');" class="text-emerald-400 font-bold hover:underline ml-1 cursor-pointer">[copy]</button>
             </div>
-            <a href="tel:+855962007861" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f6f3ea] text-xs font-mono text-[#3a4437] hover:text-ghibli-pine">
-              <span>📞</span> +855 96 200 7861
+            <a href="tel:+855962007861" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-emerald-400">
+              <span>☎</span> +855 96 200 7861
             </a>
-            <a href="https://t.me/justhuntersal" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 text-sky-800 text-xs font-mono hover:underline">
-              <span>✈️</span> @justhuntersal
+            <a href="https://t.me/justhuntersal" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:underline">
+              <span>✈</span> @justhuntersal
             </a>
           </div>
 
-          <form onsubmit="event.preventDefault(); alert('Your letter has been folded into a paper crane and dispatched!');" class="space-y-4 pt-2">
+          <form onsubmit="event.preventDefault(); alert('Packet sent! Thank you for reaching out to Voeuy Pisal.');" class="space-y-4 pt-1">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-[#546050] mb-1">Your Name or School</label>
-                <input type="text" placeholder="e.g. Master Sothy or Battambang Academy" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d8d2c2] bg-[#fdfbf7] text-sm focus:outline-none focus:border-ghibli-pine transition-all" required>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">--sender</label>
+                <input type="text" placeholder="Your name, school, or org" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700/90 bg-[#070b0f] text-slate-100 placeholder-slate-600 font-mono text-xs sm:text-sm focus:outline-none focus:border-emerald-400 transition-all" required>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#546050] mb-1">Topic / Inquiry</label>
-                <select class="w-full px-3.5 py-2.5 rounded-xl border border-[#d8d2c2] bg-[#fdfbf7] text-sm focus:outline-none focus:border-ghibli-pine transition-all">
-                  <option>Classroom Mentorship / Teaching</option>
-                  <option>Network Engineering & Cabling</option>
-                  <option>Full-Stack Web Development</option>
-                  <option>General Greetings & Tea</option>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">--topic</label>
+                <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700/90 bg-[#070b0f] text-slate-100 font-mono text-xs sm:text-sm focus:outline-none focus:border-emerald-400 transition-all">
+                  <option>ICT Teaching & Classroom Lab</option>
+                  <option>Technical Support & Networking</option>
+                  <option>Full-Stack Web / App Build</option>
+                  <option>General Inquiry</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-[#546050] mb-1">Your Letter Note</label>
-              <textarea rows="4" placeholder="Tell me about your students, project, or timeline..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#d8d2c2] bg-[#fdfbf7] text-sm focus:outline-none focus:border-ghibli-pine transition-all" required></textarea>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">--message</label>
+              <textarea rows="4" placeholder="Write your message, timeline, or requirements..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700/90 bg-[#070b0f] text-slate-100 placeholder-slate-600 font-mono text-xs sm:text-sm focus:outline-none focus:border-emerald-400 transition-all" required></textarea>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-xs text-[#788273] font-serif italic">Letters are dispatched via riverside glider & courier</span>
-              <button type="submit" class="px-6 py-2.5 rounded-xl bg-ghibli-pine text-white text-sm font-semibold hover:bg-[#23533e] transition-all shadow-md flex items-center gap-2">
-                <span>Seal & Send Letter</span> 🍃
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-xs font-mono text-slate-500">stdout: ready to transmit</span>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs sm:text-sm font-bold hover:bg-emerald-400 transition-all shadow-md shadow-emerald-500/20 flex items-center gap-2 cursor-pointer">
+                <span>./transmit.sh</span>
+                <span>▶</span>
               </button>
             </div>
           </form>
         </div>
 
-        <!-- Telegram Quick QR Card -->
-        <div class="lg:col-span-5 ghibli-card bg-white p-7 rounded-2xl border border-[#e8e2d2] text-center space-y-4">
-          <div class="flex items-center justify-center gap-2 text-xs font-semibold text-ghibli-pine">
-            <span>🍃</span> Telegram Quick Scan <span>🍃</span>
+        <!-- Telegram Quick QR Card (URL untouched) -->
+        <div class="lg:col-span-5 tech-card p-7 rounded-3xl text-center space-y-4">
+          <div class="flex items-center justify-center gap-2 text-xs font-mono font-semibold text-sky-400">
+            <span>[QR_LINK]</span> Telegram Direct Scan
           </div>
-          <p class="text-xs text-[#626e5e]">Connect directly on mobile with one camera glance</p>
+          <p class="text-xs font-mono text-slate-400">Scan with camera to open Telegram chat</p>
 
-          <div class="p-3 bg-white rounded-xl border border-[#ded8c8] inline-block shadow-inner">
+          <div class="p-3 bg-white rounded-2xl border border-slate-700 inline-block shadow-lg">
             <img src="./telegram-qr.png" alt="Telegram QR Code (@justhuntersal)" class="w-40 h-40 object-contain mx-auto rounded-lg">
           </div>
 
-          <div class="font-mono text-xs text-ghibli-pine font-medium">@justhuntersal • Telegram</div>
-          <div class="text-[11px] text-[#7d8778]">Battambang, Cambodia (UTC+7)</div>
+          <div class="font-mono text-xs text-emerald-400 font-semibold">@justhuntersal · Telegram</div>
+          <div class="text-[11px] font-mono text-slate-500">Battambang, Cambodia (UTC+7)</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Storybook Footer -->
-  <footer class="border-t border-[#e6e0d0] bg-[#f5f1e6]/80 backdrop-blur-sm py-12 relative z-20">
-    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#596455]">
+  <!-- Tech Footer -->
+  <footer class="border-t border-slate-800/90 bg-[#070b0f]/90 backdrop-blur-md py-12 relative z-20 font-mono">
+    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-slate-400">
       <div class="space-y-2">
-        <h4 class="font-serif font-bold text-base text-[#202e22] flex items-center gap-2">
-          <span>🌾</span> Voeuy Pisal · វឿយ ពិសាល
+        <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+          <span class="text-emerald-400">>_</span> Voeuy Pisal <span class="font-khmer font-normal text-sm text-slate-400">· វឿយ ពិសាល</span>
         </h4>
-        <p class="leading-relaxed">Educator, programmer, and cloud architect tending digital gardens under sunny skies. Nurturing minds and building quiet, resilient software with countryside whimsy.</p>
-        <p class="text-[11px] text-[#869182] pt-2">© 2026 Voeuy Pisal. Handcrafted with care, warm tea, and modern cloud primitives.</p>
+        <p class="leading-relaxed">ICT Teacher, Technical Support Engineer, and full-stack web builder crafting clear lessons, reliable networks, and clean software.</p>
+        <p class="text-[11px] text-slate-500 pt-2">© 2026 Voeuy Pisal · Battambang, KH</p>
       </div>
 
       <div class="space-y-1.5">
-        <span class="font-serif font-bold text-sm text-[#202e22] block mb-2">Cottage Pathways</span>
-        <a href="#teaching" class="block hover:text-ghibli-pine">Teaching Philosophy</a>
-        <a href="#journey" class="block hover:text-ghibli-pine">Chronicle & Footpaths</a>
-        <a href="#creations" class="block hover:text-ghibli-pine">Selected Works</a>
-        <a href="#craft" class="block hover:text-ghibli-pine">Toolbox & Cloud Relays</a>
+        <span class="font-bold text-sm text-slate-200 block mb-2">directories/</span>
+        <a href="#teaching" class="block hover:text-emerald-400">├── ./lab (ICT & Modules)</a>
+        <a href="#journey" class="block hover:text-emerald-400">├── ./logs (Telnet & Good Neighbors)</a>
+        <a href="#creations" class="block hover:text-emerald-400">├── ./builds (Systems & Topology)</a>
+        <a href="#craft" class="block hover:text-emerald-400">└── ./stack (Tools & AI)</a>
       </div>
 
       <div class="space-y-2">
-        <span class="font-serif font-bold text-sm text-[#202e22] block mb-2">Lantern Light</span>
-        <p>🕒 Phnom Penh / Indochina Time (UTC+7)</p>
-        <p>✉️ pisal.voeuy@clouds.kh</p>
-        <p>⛩️ Spirited coding by lantern</p>
-        <p class="text-xs text-ghibli-pine font-serif italic pt-2">🍃 May the winds guide your journey peacefully</p>
+        <span class="font-bold text-sm text-slate-200 block mb-2">sysinfo</span>
+        <p>TZ: Asia/Phnom_Penh (UTC+7)</p>
+        <p>MAIL: pisal.voeuy@clouds.kh</p>
+        <p>SHELL: /bin/bash · interactive</p>
+        <p class="text-xs text-emerald-400 pt-2">$ echo "Keep learning & building."<span class="cli-cursor"></span></p>
       </div>
     </div>
   </footer>
 
-  <!-- Canvas Drifting Leaves & Soot Sprites Animation Script -->
+  <!-- Interactive Shell Logic + Cursor-Tracking Soot Sprite + Ambient Particle Canvas -->
   <script>
-    (function initGhibliAtmosphere() {
+    // 1. Interactive Mini Linux Terminal
+    (function initInteractiveShell() {
+      const form = document.getElementById('shell-form');
+      const input = document.getElementById('shell-input');
+      const output = document.getElementById('shell-output');
+      const openBtn = document.getElementById('open-cli-btn');
+
+      if (!form || !input || !output) return;
+
+      if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          document.getElementById('interactive-shell')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => input.focus(), 350);
+        });
+      }
+
+      const commands = {
+        help: 'Available commands: help, whoami, roles, net, stack, clear',
+        whoami: 'Voeuy Pisal (វឿយ ពិសាល) — Year 4 IT student in Battambang, Cambodia.',
+        roles: '1) ICT Teacher @ Good Neighbors Cambodia  |  2) Technical Support Engineer @ Telnet Co., Ltd.',
+        net: 'FTTH / ONT / MikroTik / PPPoE / Static IP / VLAN routing & diagnostics -> ALL NOMINAL',
+        stack: 'Java, Spring Boot, PHP/Laravel, Vue 3, TypeScript, Tailwind, MySQL, Redis, Linux CLI'
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = input.value.trim();
+        if (!raw) return;
+
+        const cmdLine = document.createElement('div');
+        cmdLine.innerHTML = `<span class="text-emerald-400">pisal@battambang</span>:<span class="text-sky-400">~</span>$ ${raw.replace(/</g, '<')}`;
+        output.appendChild(cmdLine);
+
+        const key = raw.toLowerCase();
+        if (key === 'clear') {
+          output.innerHTML = '';
+        } else {
+          const resp = document.createElement('div');
+          resp.className = 'text-slate-300 pl-2';
+          resp.textContent = commands[key] || `bash: ${raw}: command not found. Type 'help'.`;
+          output.appendChild(resp);
+        }
+
+        input.value = '';
+        output.scrollTop = output.scrollHeight;
+      });
+    })();
+
+    // 2. Scroll Reveal Observer
+    (function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-cli');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.forEach(el => observer.observe(el));
+    })();
+
+    // 3. Ambient Tech Motes, Data Sparks & Cursor-Tracking Soot Sprites
+    (function initTechAtmosphere() {
       const canvas = document.getElementById('ambient-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -698,118 +933,93 @@
         height = canvas.height = window.innerHeight;
       });
 
-      // Mouse Wind Interaction
       let mouseX = width / 2;
       let mouseY = height / 2;
-      let mouseSpeed = 0;
-      let lastX = mouseX, lastY = mouseY;
 
       window.addEventListener('mousemove', (e) => {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        mouseSpeed = Math.min(Math.sqrt(dx * dx + dy * dy) * 0.1, 8);
         mouseX = e.clientX;
         mouseY = e.clientY;
-        lastX = mouseX;
-        lastY = mouseY;
+
+        // Move Soot Sprite pupils toward cursor
+        document.querySelectorAll('.soot-pupil').forEach((pupil) => {
+          const rect = pupil.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const angle = Math.atan2(mouseY - cy, mouseX - cx);
+          const dist = Math.min(2.2, Math.hypot(mouseX - cx, mouseY - cy) * 0.01);
+          pupil.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`;
+        });
       });
 
-      // Particle System: Leaves & Soot Sprites
       const particles = [];
-      const PARTICLE_COUNT = 32;
-
-      const leafColors = [
-        'rgba(116, 198, 157, 0.45)', // Sage
-        'rgba(82, 183, 136, 0.40)',  // Forest green
-        'rgba(221, 161, 94, 0.40)',  // Autumn honey
-        'rgba(188, 108, 37, 0.35)'   // Terracotta
+      const PARTICLE_COUNT = 34;
+      const sparkColors = [
+        'rgba(34, 197, 94, 0.45)',
+        'rgba(56, 189, 248, 0.42)',
+        'rgba(245, 158, 11, 0.35)'
       ];
 
       for (let i = 0; i < PARTICLE_COUNT; i++) {
-        const isSootSprite = Math.random() < 0.22; // 22% Soot Sprites, 78% Leaves
+        const isSprite = i < 6;
         particles.push({
-          type: isSootSprite ? 'sprite' : 'leaf',
+          type: isSprite ? 'sprite' : 'spark',
           x: Math.random() * width,
           y: Math.random() * height,
-          size: isSootSprite ? Math.random() * 7 + 9 : Math.random() * 12 + 10,
-          speedY: Math.random() * 0.7 + 0.3,
-          speedX: Math.random() * 0.8 + 0.4,
-          oscillationSpeed: Math.random() * 0.02 + 0.01,
-          angle: Math.random() * Math.PI * 2,
-          rotationSpeed: (Math.random() - 0.5) * 0.03,
-          color: leafColors[Math.floor(Math.random() * leafColors.length)],
-          blinkTimer: Math.random() * 200 + 100
+          size: isSprite ? Math.random() * 6 + 9 : Math.random() * 3 + 1.8,
+          speedY: Math.random() * 0.65 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.6,
+          phase: Math.random() * Math.PI * 2,
+          color: sparkColors[i % sparkColors.length],
+          blinkTimer: Math.random() * 200 + 80
         });
       }
 
-      function drawLeaf(ctx, p) {
+      function drawSpark(ctx, p) {
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
         ctx.fillStyle = p.color;
-        
         ctx.beginPath();
-        ctx.moveTo(0, -p.size / 2);
-        ctx.bezierCurveTo(p.size / 2, -p.size / 4, p.size / 2, p.size / 4, 0, p.size / 2);
-        ctx.bezierCurveTo(-p.size / 2, p.size / 4, -p.size / 2, -p.size / 4, 0, -p.size / 2);
+        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
         ctx.fill();
-
-        // Subtle leaf central spine
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size / 2);
-        ctx.lineTo(0, p.size / 2);
-        ctx.stroke();
-
         ctx.restore();
       }
 
-      function drawSootSprite(ctx, p) {
+      function drawSprite(ctx, p) {
         ctx.save();
         ctx.translate(p.x, p.y);
-        
-        // Fuzzy Black Body
-        ctx.fillStyle = 'rgba(25, 24, 23, 0.75)';
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
         ctx.beginPath();
         ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Fuzzy spikes around body
-        ctx.strokeStyle = 'rgba(25, 24, 23, 0.65)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.55)';
+        ctx.lineWidth = 1.1;
         for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * Math.PI * 2;
-          const spikeX = Math.cos(a) * (p.size / 2 + 2.5);
-          const spikeY = Math.sin(a) * (p.size / 2 + 2.5);
+          const a = (i / 8) * Math.PI * 2 + p.phase * 0.2;
           ctx.beginPath();
           ctx.moveTo(Math.cos(a) * (p.size / 2), Math.sin(a) * (p.size / 2));
-          ctx.lineTo(spikeX, spikeY);
+          ctx.lineTo(Math.cos(a) * (p.size / 2 + 2.5), Math.sin(a) * (p.size / 2 + 2.5));
           ctx.stroke();
         }
 
-        // Animated Blinking Eyes
         p.blinkTimer--;
-        const isBlinking = p.blinkTimer <= 0 && p.blinkTimer > -8;
-        if (p.blinkTimer < -8) {
-          p.blinkTimer = Math.random() * 250 + 150;
-        }
+        const blinking = p.blinkTimer <= 0 && p.blinkTimer > -7;
+        if (p.blinkTimer < -7) p.blinkTimer = Math.random() * 240 + 120;
 
-        if (!isBlinking) {
-          // White Sclera
-          ctx.fillStyle = '#FFFFFF';
+        if (!blinking) {
+          ctx.fillStyle = '#ffffff';
           ctx.beginPath();
-          ctx.arc(-2.5, -1, 2.2, 0, Math.PI * 2);
-          ctx.arc(2.5, -1, 2.2, 0, Math.PI * 2);
+          ctx.arc(-2.4, -1, 2.1, 0, Math.PI * 2);
+          ctx.arc(2.4, -1, 2.1, 0, Math.PI * 2);
           ctx.fill();
 
-          // Black Pupils looking slightly towards cursor
-          const lookOffsetX = Math.max(-1, Math.min(1, (mouseX - p.x) * 0.005));
-          const lookOffsetY = Math.max(-1, Math.min(1, (mouseY - p.y) * 0.005));
-          ctx.fillStyle = '#000000';
+          const dx = Math.max(-1, Math.min(1, (mouseX - p.x) * 0.004));
+          const dy = Math.max(-1, Math.min(1, (mouseY - p.y) * 0.004));
+          ctx.fillStyle = '#020617';
           ctx.beginPath();
-          ctx.arc(-2.5 + lookOffsetX, -1 + lookOffsetY, 1.1, 0, Math.PI * 2);
-          ctx.arc(2.5 + lookOffsetX, -1 + lookOffsetY, 1.1, 0, Math.PI * 2);
+          ctx.arc(-2.4 + dx, -1 + dy, 1.05, 0, Math.PI * 2);
+          ctx.arc(2.4 + dx, -1 + dy, 1.05, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -821,33 +1031,25 @@
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
+          p.phase += 0.02;
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.phase) * 0.35;
 
-          // Gentle drifting physics with harmonic sway
-          p.angle += p.rotationSpeed;
-          p.y += p.speedY + Math.sin(p.angle * 2) * 0.3;
-          p.x += p.speedX + Math.cos(p.angle) * 0.5;
-
-          // Wind nudge when cursor is nearby
-          const distToMouse = Math.hypot(p.x - mouseX, p.y - mouseY);
-          if (distToMouse < 120) {
-            p.x += (p.x - mouseX) * 0.02 * (mouseSpeed + 1);
-            p.y += (p.y - mouseY) * 0.02 * (mouseSpeed + 1);
+          const dist = Math.hypot(p.x - mouseX, p.y - mouseY);
+          if (dist < 110) {
+            p.x += ((p.x - mouseX) / (dist || 1)) * 1.1;
+            p.y += ((p.y - mouseY) / (dist || 1)) * 1.1;
           }
 
-          // Screen wrap-around
           if (p.y > height + 20) {
             p.y = -20;
             p.x = Math.random() * width;
           }
-          if (p.x > width + 20) {
-            p.x = -20;
-          }
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
 
-          if (p.type === 'sprite') {
-            drawSootSprite(ctx, p);
-          } else {
-            drawLeaf(ctx, p);
-          }
+          if (p.type === 'sprite') drawSprite(ctx, p);
+          else drawSpark(ctx, p);
         }
 
         requestAnimationFrame(animate);
@@ -858,4 +1060,3 @@
   </script>
 </body>
 </html>
-
